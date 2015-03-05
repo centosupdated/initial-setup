@@ -1,7 +1,7 @@
 Summary: Initial system configuration utility
 Name: initial-setup
-URL: http://fedoraproject.org/wiki/FirstBoot
-Version: 0.3.9.12
+URL: http://fedoraproject.org/wiki/InitialSetup
+Version: 0.3.9.23
 Release: 1%{?dist}
 
 # This is a Red Hat maintained package which is specific to
@@ -13,7 +13,7 @@ Release: 1%{?dist}
 Source0: %{name}-%{version}.tar.gz
 
 %define debug_package %{nil}
-%define anacondaver 19.31.75
+%define anacondaver 19.31.90
 
 License: GPLv2+
 Group: System Environment/Base
@@ -29,13 +29,12 @@ BuildRequires: glade-devel
 BuildRequires: pygobject3
 BuildRequires: anaconda >= %{anacondaver}
 BuildRequires: python-di
-Requires: gtk3
+
 Requires: python
-Requires: anaconda >= %{anacondaver}
+Requires: anaconda-tui >= %{anacondaver}
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
-Requires: firstboot(windowmanager)
 Requires: libreport-python
 Requires: python-di
 Conflicts: firstboot < 19.2
@@ -43,6 +42,17 @@ Conflicts: firstboot < 19.2
 %description
 The initial-setup utility runs after installation.  It guides the user through
 a series of steps that allows for easier configuration of the machine.
+
+%package gui
+Summary: Graphical user interface for the initial-setup utility
+Requires: gtk3
+Requires: anaconda-gui >= %{anacondaver}
+Requires: %{name} = %{version}-%{release}
+Requires: firstboot(windowmanager)
+
+%description gui
+The initial-setup-gui package contains a graphical user interface for the
+initial-setup utility.
 
 %prep
 %setup -q
@@ -83,14 +93,10 @@ fi
 
 %files -f %{name}.lang
 %doc COPYING README
-%dir %{_datadir}/initial-setup/
-%dir %{_datadir}/initial-setup/modules/
-%{python_sitelib}/*
+%{python_sitelib}/initial_setup*
+%exclude %{python_sitelib}/initial_setup/gui
 %{_bindir}/initial-setup
 %{_bindir}/firstboot-windowmanager
-%{_datadir}/initial-setup/modules/*
-
-%{_unitdir}/initial-setup-graphical.service
 %{_unitdir}/initial-setup-text.service
 
 %ifarch s390 s390x
@@ -98,8 +104,60 @@ fi
 %{_sysconfdir}/profile.d/initial-setup.csh
 %endif
 
+%files gui
+%{python_sitelib}/initial_setup/gui/*
+%{_unitdir}/initial-setup-graphical.service
+
 
 %changelog
+* Tue Jan 20 2015 Martin Kolman <mkolman@redhat.com> - 0.3.9.23-1
+- Redirect the EULA spoke help button to the Initial Setup hub help file (#1072033) (mkolman)
+  Related: rhbz#1072033
+
+* Fri Jan 9 2015 Martin Kolman <mkolman@redhat.com> - 0.3.9.22-1
+- Fixes for profile.d scripts (#1180576) (jstodola)
+  Resolves: rhbz#1180576
+
+* Fri Nov 21 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.21-1
+- Move the firstboot(windowmanager) dependency to the GUI package (#999464) (mkolman)
+  Related: rhbz#999464
+
+* Mon Nov 3 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.20-1
+- Explicitly require the main package in the GUI sub package (#1078917) (mkolman)
+  Related: #1078917
+
+* Thu Oct 23 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.19-1
+- Point to the new Initial Setup wiki page (#1154656) (mkolman)
+  Resolves: rhbz#1154656
+- Add syslog logging support (#1153768) (mkolman)
+  resolves: rhbz#1153768
+
+* Fri Oct 3 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.18-1
+- Fix Initial Setup to correctly support the Anaconda built-in Help (#1072033) (mkolman)
+  Related: rhbz#1072033
+
+* Thu Oct 2 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.17-1
+- Fix register_event_cb function signature (#1072033) (mkolman)
+  Related: rhbz#1072033
+
+* Mon Sep 29 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.16-1
+- Populate README (#1110178) (mkolman)
+  Resolves: rhbz#1110178
+
+* Tue Sep 16 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.15-1
+- Remove the modules folder (#999464) (mkolman)
+  Related: rhbz#999464
+
+* Thu Sep 11 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.14-1
+- Bump Anaconda version requirement for the GUI split (mkolman)
+  Related: rhbz#999464
+- Split GUI code into a separate package (#999464) (vpodzime)
+  Resolves: rhbz#999464
+
+* Mon Sep 8 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.13-1
+- Use the Licensing category for the EULA (#1039677) (mkolman)
+  Resolves: rhbz#1039677
+
 * Tue Apr 1 2014 Martin Kolman <mkolman@redhat.com> - 0.3.9.12-1
 - Set initial-setup translation domain for the hub and EULA spoke (mkolman)
   Resolves: rhbz#1040240
