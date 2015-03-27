@@ -2,7 +2,7 @@ Summary: Initial system configuration utility
 Name: initial-setup
 URL: http://fedoraproject.org/wiki/InitialSetup
 Version: 0.3.9.23
-Release: 1%{?dist}.1
+Release: 1%{?dist}.2
 
 # This is a Red Hat maintained package which is specific to
 # our distribution.
@@ -12,6 +12,7 @@ Release: 1%{?dist}.1
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
 Patch1000: initial-setup-centos-branding.patch
+Patch1001: initial-setup-centos-force-lang-tui.patch
 
 %define debug_package %{nil}
 %define anacondaver 19.31.90
@@ -58,6 +59,7 @@ initial-setup utility.
 %prep
 %setup -q
 %patch1000 -p1
+%patch1001 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
@@ -112,6 +114,9 @@ fi
 
 
 %changelog
+* Fri Mar 27 2015 Karanbir Singh <kbsingh@centos.org> - 0.3.9.23-1.el7.centos.2
+- force tui to only use lang=c since the other langs might not be completelty translated yet
+
 * Thu Mar 26 2015 Karanbir Singh <kbsingh@centos.org> - 0.3.9.23-1.el7.centos.1
 - Roll in CentOS Branding
 
