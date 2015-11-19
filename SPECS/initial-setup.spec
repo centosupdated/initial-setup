@@ -11,6 +11,7 @@ Release: 1%{?dist}
 # or via direct git checkout:
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
+Patch1:	initial-setup-centos-branding.patch
 
 %define debug_package %{nil}
 %define anacondaver 21.48.22.36
@@ -55,6 +56,7 @@ initial-setup utility.
 
 %prep
 %setup -q
+%patch1 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
@@ -107,6 +109,9 @@ make install-po-files
 
 
 %changelog
+* Thu Nov 19 2015 CentOS Sources <bugs@centos.org> - 0.3.9.30-1.el7.centos
+- Roll in CentOS Branding
+
 * Tue Sep 22 2015 Martin Kolman <mkolman@redhat.com> - 0.3.9.30-1
 - Only root should be able to read the initial-setup-ks.cfg file (#1264336) (mkolman)
   Resolves: rhbz#1264336
