@@ -1,7 +1,7 @@
 Summary: Initial system configuration utility
 Name: initial-setup
 URL: http://fedoraproject.org/wiki/InitialSetup
-Version: 0.3.9.30
+Version: 0.3.9.36
 Release: 1%{?dist}
 
 # This is a Red Hat maintained package which is specific to
@@ -11,10 +11,9 @@ Release: 1%{?dist}
 # or via direct git checkout:
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
-Patch1:	initial-setup-centos-branding.patch
 
 %define debug_package %{nil}
-%define anacondaver 21.48.22.36
+%define anacondaver 21.48.22.75
 
 License: GPLv2+
 Group: System Environment/Base
@@ -56,7 +55,6 @@ initial-setup utility.
 
 %prep
 %setup -q
-%patch1 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
@@ -74,12 +72,18 @@ make install-po-files
 
 %post
 %systemd_post initial-setup-text.service
+%systemd_post initial-setup.service
+%systemd_post initial-setup-reconfiguration.service
 
 %preun
 %systemd_preun initial-setup-text.service
+%systemd_preun initial-setup.service
+%systemd_preun initial-setup-reconfiguration.service
 
 %postun
-%systemd_postun_with_restart initial-setup-text.service
+%systemd_postun initial-setup-text.service
+%systemd_postun initial-setup.service
+%systemd_postun initial-setup-reconfiguration.service
 
 %post gui
 %systemd_post initial-setup-graphical.service
@@ -88,15 +92,20 @@ make install-po-files
 %systemd_preun initial-setup-graphical.service
 
 %postun gui
-%systemd_postun_with_restart initial-setup-graphical.service
+%systemd_postun initial-setup-graphical.service
 
 %files -f %{name}.lang
 %doc COPYING README
 %{python_sitelib}/initial_setup*
 %exclude %{python_sitelib}/initial_setup/gui
-%{_bindir}/initial-setup
-%{_bindir}/firstboot-windowmanager
 %{_unitdir}/initial-setup-text.service
+%{_unitdir}/initial-setup.service
+%{_unitdir}/initial-setup-reconfiguration.service
+%{_libexecdir}/%{name}/run-initial-setup
+%{_libexecdir}/%{name}/firstboot-windowmanager
+%{_libexecdir}/%{name}/initial-setup-text
+%{_libexecdir}/%{name}/text-service-is-deprecated
+%{_libexecdir}/%{name}/reconfiguration-mode-enabled
 
 %ifarch s390 s390x
 %{_sysconfdir}/profile.d/initial-setup.sh
@@ -106,11 +115,64 @@ make install-po-files
 %files gui
 %{python_sitelib}/initial_setup/gui/*
 %{_unitdir}/initial-setup-graphical.service
+%{_libexecdir}/%{name}/initial-setup-graphical
+%{_libexecdir}/%{name}/graphical-service-is-deprecated
 
 
 %changelog
-* Thu Nov 19 2015 CentOS Sources <bugs@centos.org> - 0.3.9.30-1.el7.centos
-- Roll in CentOS Branding
+* Wed Sep 14 2016 Martin Kolman <mkolman@redhat.com> - 0.3.9.36-1
+- Reboot the system if EULA is not accepted (#1365539) (mkolman)
+  Resolves: rhbz#1365539
+
+* Wed Sep 07 2016 Martin Kolman <mkolman@redhat.com> - 0.3.9.35-1
+- Change how Initial Setup reconfig mode is started (#1342536) (mkolman)
+  Related: rhbz#1342536
+- Add systemd scriptlets for initial-setup-reconfigure.service (#1342536) (mkolman)
+  Related: rhbz#1342536
+
+* Tue Aug 23 2016 Martin Kolman <mkolman@redhat.com> - 0.3.9.34-1
+- Suppress logging to stdout when TUI is started by s390 startup scripts (mkolman)
+  Related: rhbz#1366776
+- Fix path to TUI executable in the s390 startup scripts (#1366776) (mkolman)
+  Resolves: rhbz#1366776
+- Canonicalize symlinks returned by readlink (mkolman)
+  Related: rhbz#1360343
+
+* Mon Aug 01 2016 Martin Kolman <mkolman@redhat.com> - 0.3.9.33-1
+- Don't run the GUI on text-only systems (#1360343) (mkolman)
+  Resolves:#1360343
+
+* Mon Jun 06 2016 Martin Kolman <mkolman@redhat.com> - 0.3.9.32-1
+- Fix reconfiguration service name (mkolman)
+  Related: rhbz#1257624
+- Fix installation path for a reconfiguration related script (mkolman)
+  Related: rhbz#1257624
+- Use the environs flag when setting the environment (mkolman)
+  Related: rhbz#1270354
+- Some typo fixes and logging improvements (mkolman)
+  Related: rhbz#1257624
+- Add a systemd service that enables Initial Setup if /.unconfigured exists (#1257624) (mkolman)
+  Resolves: rhbz#1257624
+- Initialize Thread Manager as early as possible (#1249598) (mkolman)
+  Related: rhbz#1249598
+- Adapt to addon execute() signature change (mkolman)
+  Related: rhbz#1288636
+- Suppress an error message about missing initial-setup-graphical.unit (#1249598) (mkolman)
+  Related: rhbz#1249598
+
+* Mon May 02 2016 Martin Kolman <mkolman@redhat.com> - 0.3.9.31-1
+- Makefile improvements (#1249598) (mkolman)
+  Related: rhbz#1249598
+- Make Initial Setup startup more robust (#1249598) (mkolman)
+  Resolves: rhbz#1249598
+- Move the s390 profile scripts to a subfolder (#1249598) (mkolman)
+  Realeted: rhbz#1249598
+- Improve log messages for kickstart parsing error (#1249598) (mkolman)
+  Related: rhbz#1249598
+- Make sure full screen is used & window header bar is hidden (#1290321) (mkolman)
+  Resolves: rhbz#1290321
+- Use blank title for the Initial Setup window (#1310179) (mkolman)
+  Resolves: rhbz#1310179
 
 * Tue Sep 22 2015 Martin Kolman <mkolman@redhat.com> - 0.3.9.30-1
 - Only root should be able to read the initial-setup-ks.cfg file (#1264336) (mkolman)
