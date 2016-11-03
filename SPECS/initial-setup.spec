@@ -11,6 +11,7 @@ Release: 1%{?dist}
 # or via direct git checkout:
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
+Patch1:	initial-setup-centos-branding.patch
 
 %define debug_package %{nil}
 %define anacondaver 21.48.22.75
@@ -55,6 +56,7 @@ initial-setup utility.
 
 %prep
 %setup -q
+%patch1 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
@@ -120,6 +122,9 @@ make install-po-files
 
 
 %changelog
+* Thu Nov 03 2016 CentOS Sources <bugs@centos.org> - 0.3.9.36-1.el7.centos
+- Roll in CentOS Branding
+
 * Wed Sep 14 2016 Martin Kolman <mkolman@redhat.com> - 0.3.9.36-1
 - Reboot the system if EULA is not accepted (#1365539) (mkolman)
   Resolves: rhbz#1365539
