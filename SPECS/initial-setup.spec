@@ -1,7 +1,7 @@
 Summary: Initial system configuration utility
 Name: initial-setup
 URL: http://fedoraproject.org/wiki/InitialSetup
-Version: 0.3.9.36
+Version: 0.3.9.40
 Release: 1%{?dist}
 
 # This is a Red Hat maintained package which is specific to
@@ -11,10 +11,9 @@ Release: 1%{?dist}
 # or via direct git checkout:
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
-Patch1:	initial-setup-centos-branding.patch
 
 %define debug_package %{nil}
-%define anacondaver 21.48.22.75
+%define anacondaver 21.48.22.102
 
 License: GPLv2+
 Group: System Environment/Base
@@ -56,7 +55,6 @@ initial-setup utility.
 
 %prep
 %setup -q
-%patch1 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
@@ -122,8 +120,25 @@ make install-po-files
 
 
 %changelog
-* Thu Nov 03 2016 CentOS Sources <bugs@centos.org> - 0.3.9.36-1.el7.centos
-- Roll in CentOS Branding
+* Thu May 25 2017 Martin Kolman <mkolman@redhat.com> - 0.3.9.40-1
+- Update translations
+  Resolves: rhbz#1382646
+
+* Wed Apr 05 2017 Martin Kolman <mkolman@redhat.com> - 0.3.9.39-1
+- Run GUI on the s390 if possible (#1378082) (mkolman)
+  Resolves: rhbz#1378082
+- Make it possible to set stdout log verbosity level (mkolman)
+  Related: rhbz#1378082
+- Make it possible to show window header (mkolman)
+  Related: rhbz#1378082
+
+* Thu Mar 16 2017 Martin Kolman <mkolman@redhat.com> - 0.3.9.38-1
+- Initialize SAM on startup (mkolman)
+  Related: rhbz#1422867
+
+* Mon Mar 13 2017 Martin Kolman <mkolman@redhat.com> - 0.3.9.37-1
+- Log unhandled exceptions to Journal (#1431227) (mkolman)
+  Resolves: rhbz#1431227
 
 * Wed Sep 14 2016 Martin Kolman <mkolman@redhat.com> - 0.3.9.36-1
 - Reboot the system if EULA is not accepted (#1365539) (mkolman)
