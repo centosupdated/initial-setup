@@ -11,6 +11,7 @@ Release: 1%{?dist}
 # or via direct git checkout:
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
+Patch1:	initial-setup-centos-branding.patch
 
 %define debug_package %{nil}
 %define anacondaver 21.48.22.102
@@ -56,6 +57,7 @@ initial-setup utility.
 
 %prep
 %setup -q
+%patch1 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
@@ -121,6 +123,9 @@ make install-po-files
 
 
 %changelog
+* Tue Apr 10 2018 CentOS Sources <bugs@centos.org> - 0.3.9.43-1.el7.centos
+- Roll in CentOS Branding
+
 * Thu Jan 04 2018 Martin Kolman <mkolman@redhat.com> - 0.3.9.43-1
 - Make sure correct return code is emitted by the startup script (mkolman)
   Related: rhbz#1524785
