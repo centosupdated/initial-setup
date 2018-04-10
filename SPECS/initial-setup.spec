@@ -1,7 +1,7 @@
 Summary: Initial system configuration utility
 Name: initial-setup
 URL: http://fedoraproject.org/wiki/InitialSetup
-Version: 0.3.9.40
+Version: 0.3.9.43
 Release: 1%{?dist}
 
 # This is a Red Hat maintained package which is specific to
@@ -11,7 +11,6 @@ Release: 1%{?dist}
 # or via direct git checkout:
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
-Patch1:	initial-setup-centos-branding.patch
 
 %define debug_package %{nil}
 %define anacondaver 21.48.22.102
@@ -32,6 +31,7 @@ BuildRequires: python-di
 
 Requires: python
 Requires: anaconda-tui >= %{anacondaver}
+Requires: systemd >= 219-44
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -56,7 +56,6 @@ initial-setup utility.
 
 %prep
 %setup -q
-%patch1 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
@@ -122,8 +121,17 @@ make install-po-files
 
 
 %changelog
-* Mon Jul 31 2017 CentOS Sources <bugs@centos.org> - 0.3.9.40-1.el7.centos
-- Roll in CentOS Branding
+* Thu Jan 04 2018 Martin Kolman <mkolman@redhat.com> - 0.3.9.43-1
+- Make sure correct return code is emitted by the startup script (mkolman)
+  Related: rhbz#1524785
+
+* Thu Oct 05 2017 Martin Kolman <mkolman@redhat.com> - 0.3.9.42-1
+- Use constant+offset when turning systemd console logging on/off (#1479787) (mkolman)
+  Resolves: rhbz#1479787
+
+* Mon Sep 25 2017 Martin Kolman <mkolman@redhat.com> - 0.3.9.41-1
+- Use getty-pre.target to prevent getty from running (#1488535) (mkolman)
+  Resolves: rhbz#1488535
 
 * Thu May 25 2017 Martin Kolman <mkolman@redhat.com> - 0.3.9.40-1
 - Update translations
