@@ -123,6 +123,9 @@ make install-po-files
 
 
 %changelog
+* Thu Oct 31 2019 CentOS Sources <bugs@centos.org> - 0.3.9.45-1.el7.centos
+- Roll in CentOS Branding
+
 * Mon Sep 09 2019 Martin Kolman <mkolman@redhat.com> - 0.3.9.45-1
 - Fix EULA spoke header background (mkolman)
   Resolves: rhbz#1488705
