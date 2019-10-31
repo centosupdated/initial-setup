@@ -11,6 +11,7 @@ Release: 1%{?dist}
 # or via direct git checkout:
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
+Patch1:	initial-setup-centos-branding.patch
 
 %define debug_package %{nil}
 %define anacondaver 21.48.22.102
@@ -56,6 +57,7 @@ initial-setup utility.
 
 %prep
 %setup -q
+%patch1 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
