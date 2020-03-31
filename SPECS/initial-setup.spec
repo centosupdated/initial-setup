@@ -1,7 +1,7 @@
 Summary: Initial system configuration utility
 Name: initial-setup
 URL: http://fedoraproject.org/wiki/InitialSetup
-Version: 0.3.9.44
+Version: 0.3.9.45
 Release: 1%{?dist}
 
 # This is a Red Hat maintained package which is specific to
@@ -11,7 +11,6 @@ Release: 1%{?dist}
 # or via direct git checkout:
 # git clone git://git.fedorahosted.org/initial-setup.git
 Source0: %{name}-%{version}.tar.gz
-Patch1:	initial-setup-centos-branding.patch
 
 %define debug_package %{nil}
 %define anacondaver 21.48.22.102
@@ -57,7 +56,6 @@ initial-setup utility.
 
 %prep
 %setup -q
-%patch1 -p1
 
 # remove upstream egg-info
 rm -rf *.egg-info
@@ -123,8 +121,9 @@ make install-po-files
 
 
 %changelog
-* Tue Aug 06 2019 CentOS Sources <bugs@centos.org> - 0.3.9.44-1.el7.centos
-- Roll in CentOS Branding
+* Mon Sep 09 2019 Martin Kolman <mkolman@redhat.com> - 0.3.9.45-1
+- Fix EULA spoke header background (mkolman)
+  Resolves: rhbz#1488705
 
 * Fri May 17 2019 Martin Kolman <mkolman@redhat.com> - 0.3.9.44-1
 - Update translations
